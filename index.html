@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferretería YOYIN · Sistema de ventas</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ea580c'/%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.4 5.4L4.5 16.5l3 3 4.8-4.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0f172a; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+    #portada { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #e2e8f0; transition: opacity .4s; z-index: 2; }
+    #portada.fuera { opacity: 0; pointer-events: none; }
+    .logo { width: 64px; height: 64px; border-radius: 16px; background: #ea580c; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(234, 88, 12, .35); }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    p { margin: 0; font-size: 13px; color: #94a3b8; }
+    .giro { width: 26px; height: 26px; border: 3px solid rgba(255, 255, 255, .15); border-top-color: #ea580c; border-radius: 50%; animation: g .8s linear infinite; }
+    @keyframes g { to { transform: rotate(360deg); } }
+    a { color: #fb923c; font-size: 13px; }
+    #ayuda { display: none; }
+  </style>
+</head>
+<body>
+  <div id="portada">
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+    <h1>Ferretería "YOYIN"</h1>
+    <div class="giro"></div>
+    <p>Abriendo el sistema…</p>
+    <a id="ayuda" target="_blank" rel="noopener">¿No carga? Abrir en una pestaña nueva</a>
+  </div>
+
+  <iframe id="app" title="Ferretería YOYIN · Sistema de ventas" allow="clipboard-write; clipboard-read"></iframe>
+
+  <script>
+    /* ====== Pegue aquí la URL de la implementación (Implementar → Administrar implementaciones → URL que termina en /exec) ====== */
+    const URL_SISTEMA = 'https://script.google.com/macros/s/AKfycbyDNowgqi_et9DxlCzB8XzldimqQWlLf_85kQSCEy_vfRwv9d35xGzNL5q4hWUo56HH/exec';
+
+    const app = document.getElementById('app'), portada = document.getElementById('portada'), ayuda = document.getElementById('ayuda');
+    ayuda.href = URL_SISTEMA;
+    app.addEventListener('load', () => portada.classList.add('fuera'));
+    setTimeout(() => { ayuda.style.display = 'inline'; }, 12000);   // si tarda mucho, ofrece abrirlo directo
+    app.src = URL_SISTEMA;
+  </script>
+</body>
+</html>
